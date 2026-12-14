@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration Form - Community Free Clinic</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .form-container {
+            max-width: 800px;
+            background: #fff;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);hidden
+        }
+        h1 {
+            text-align: center;
+            color: #005a9c;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        fieldset {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #fafafa;
+        }
+        legend {
+            font-weight: bold;
+            color: #005a9c;
+            padding: 0 10px;
+            font-size: 18px;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group.checkbox-group {
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        label {
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        textarea,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #fff;
+            box-sizing: border-box;
+            width: 100%;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+            height: 40px;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background-color: #005a9c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        .submit-btn:hover {
+            background-color: #004475;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>Community Free Clinic</h1>
+    
+    <!-- Salesforce Web-to-Lead Sandbox Form Endpoint -->
+    <form action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00DWH000008Vykr" method="POST">
+        
+        <!-- Salesforce Web-to-Lead Submission Parameters -->
+        <input type="hidden" name="oid" value="00DWH000008Vykr">
+        <input type="hidden" name="retURL" value="https://mycommunityfreeclinic.org/">
+        <input type="hidden" name="company" value="Community Free Clinic Patient">
+        
+        <!-- Visit Information Section -->
+        <fieldset>
+            <legend>Visit Information</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: Enrollment Date -->
+                    <label for="00NW4000004XAEP">Enrollment Date</label>
+                    <input type="date" id="00NW4000004XAEP" name="00NW4000004XAEP">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Program Name -->
+                    <label for="00NW4000004sBPB">Program Name</label>
+                    <select id="00NW4000004sBPB" name="00NW4000004sBPB" title="Program Name">
+                        <option value="">--None--</option>
+                        <option value="HERC">HERC</option>
+                        <option value="MBH">MBH</option>
+                        <option value="YOLO">YOLO</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: Lead Source -->
+                    <label for="lead_source">Lead Source</label>
+                    <select id="lead_source" name="lead_source">
+                        <option value="">--None--</option>
+                        <option value="General Outreach">General Outreach</option>
+                        <option value="Community Event">Community Event</option>
+                        <option value="Faith-Based Organization">Faith-Based Organization</option>
+                        <option value="School-Based Organization Event">School-Based Organization Event</option>
+                        <option value="Partner_Event">Partner_Event</option>
+                        <option value="Health_Fair">Health_Fair</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Lead Origin -->
+                    <label for="00NW4000004mqgL">Lead Origin</label>
+                    <select id="00NW4000004mqgL" name="00NW4000004mqgL" title="Lead Origin">
+                        <option value="">--None--</option>
+                        <option value="Web" selected>Web</option>
+                        <option value="Spreadsheet">Spreadsheet</option>
+                        <option value="Phone">Phone</option>
+                        <option value="On-site">On-site</option>
+                        <option value="Clinic">Clinic</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Personal Profile Section -->
+        <fieldset>
+            <legend>Personal Profile</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: First Name -->
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" maxlength="40" name="first_name">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Last Name -->
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" maxlength="80" name="last_name">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Birthdate -->
+                    <label for="00NaJ00000VAV3w">Birthdate</label>
+                    <input type="date" id="00NaJ00000VAV3w" name="00NaJ00000VAV3w">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: Language -->
+                    <label for="00NaJ00000VAViD">Language</label>
+                    <select id="00NaJ00000VAViD" name="00NaJ00000VAViD" title="Language">
+                        <option value="">--None--</option>
+                        <option value="Arabic">Arabic</option>
+                        <option value="Burmese">Burmese</option>
+                        <option value="Chinese">Chinese</option>
+                        <option value="Dari">Dari</option>
+                        <option value="English">English</option>
+                        <option value="Farsi">Farsi</option>
+                        <option value="French">French</option>
+                        <option value="German">German</option>
+                        <option value="Italian">Italian</option>
+                        <option value="Japanese">Japanese</option>
+                        <option value="Korean">Korean</option>
+                        <option value="Other">Other</option>
+                        <option value="Portuguese">Portuguese</option>
+                        <option value="Russian">Russian</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Ukranian">Ukranian</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: ESOL -->
+                    <input type="checkbox" id="00NW4000004iYV7" name="00NW4000004iYV7" value="1">
+                    <label for="00NW4000004iYV7">ESOL</label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: Custom Gender Field -->
+                    <label for="00NW4000004sIAX">Gender</label>
+                    <select id="00NW4000004sIAX" name="00NW4000004sIAX" title="Gender">
+                        <option value="">--None--</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Nonbinary">Nonbinary</option>
+                        <option value="Not Listed">Not Listed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Race -->
+                    <label for="00NaJ00000VAVv7">Race</label>
+                    <select id="00NaJ00000VAVv7" name="00NaJ00000VAVv7" title="Race">
+                        <option value="">--None--</option>
+                        <option value="White">White</option>
+                        <option value="Black">Black</option>
+                        <option value="Asian">Asian</option>
+                        <option value="Hispanic/Latino">Hispanic/Latino</option>
+                        <option value="Other">Other</option>
+                        <option value="Did Not Disclose">Did Not Disclose</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Contact Details Section -->
+        <fieldset>
+            <legend>Contact Details</legend>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: Email Address -->
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" maxlength="80" name="email">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Phone Number -->
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone" maxlength="40" name="phone">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex: 2;">
+                    <!-- SF FIELD: Street Address -->
+                    <label for="street">Street Address</label>
+                    <textarea id="street" name="street"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <!-- SF FIELD: City -->
+                    <label for="city">City</label>
+                    <input type="text" id="city" maxlength="40" name="city">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: State / Province -->
+                    <label for="state">State / Province</label>
+                    <input type="text" id="state" maxlength="20" name="state">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: Zip Code -->
+                    <label for="zip">Zip Code</label>
+                    <input type="text" id="zip" maxlength="20" name="zip">
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Intake & Administration Section -->
+        <fieldset>
+            <legend>Intake & Administration</legend>
+            <div class="form-row">
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: Health Insurance -->
+                    <input type="checkbox" id="00NW4000004mpxC" name="00NW4000004mpxC" value="1">
+                    <label for="00NW4000004mpxC">Health Insurance (Check)</label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: Packets Given -->
+                    <input type="text" id="00NWH000006Af4r" name="00NWH000006Af4r" value="1">
+                    <label for="00NWH000006Af4r">Packets Given </label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: Patient Consent to receive services -->
+                    <input type="checkbox" id="00NW4000004bcdV" name="00NW4000004bcdV" value="1">
+                    <label for="00NW4000004bcdV">Patient Consent to receive services</label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: Patient consent to share private info -->
+                    <input type="checkbox" id="00NW4000004bcf7" name="00NW4000004bcf7" value="1">
+                    <label for="00NW4000004bcf7">Patient consent to share private info</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Clinical Screenings Section -->
+        <fieldset>
+            <legend>Clinical Screenings</legend>
+            <div class="form-row">
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: A1C Check -->
+                    <input type="checkbox" id="00NW4000004TnW5" name="00NW4000004TnW5" value="1">
+                    <label for="00NW4000004TnW5">A1C (Check)</label>
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: A1C Reading -->
+                    <label for="00NW4000004X9v3">A1C Reading - Outreach</label>
+                    <input type="text" id="00NW4000004X9v3" name="00NW4000004X9v3">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: A1C Date -->
+                    <label for="00NW4000004X9tR">A1C Date - Outreach</label>
+                    <input type="date" id="00NW4000004X9tR" name="00NW4000004X9tR">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group checkbox-group">
+                    <!-- SF FIELD: BP Check -->
+                    <input type="checkbox" id="00NW4000004X9rp" name="00NW4000004X9rp" value="1">
+                    <label for="00NW4000004X9rp">Blood Pressure (Check)</label>
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: BP Reading -->
+                    <label for="00NW4000004mEKv">BP Reading - Outreach</label>
+                    <input type="text" id="00NW4000004mEKv" name="00NW4000004mEKv" maxlength="7">
+                </div>
+                <div class="form-group">
+                    <!-- SF FIELD: BP Date -->
+                    <label for="00NW4000004X8m6">BP Date - Outreach</label>
+                    <input type="date" id="00NW4000004X8m6" name="00NW4000004X8m6">
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit" name="submit" class="submit-btn">Submit Registration</button>
+    </form>
+</div>
+
+<script>
+    // Set default date inputs to TODAY
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('00NW4000004XAEP').value = today;
+    document.getElementById('00NW4000004X9tR').value = today;
+    document.getElementById('00NW4000004X8m6').value = today;
+</script>
+
+</body>
+</html>
